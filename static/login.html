@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Code Diagnostics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+<main class="login-card">
+  <a class="login-brand" href="/">Code Diagnostics</a>
+  <h1 id="authTitle">Sign in</h1>
+  <p class="modal-copy" id="authCopy">Sign in to analyze code and save your history.</p>
+  <form id="authForm">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+    <p class="form-error" id="authError" hidden></p>
+    <button class="primary full" id="authSubmit" type="submit">Sign in</button>
+  </form>
+  <button class="text-button" id="authSwitch" type="button">Create an account</button>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

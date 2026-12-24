@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Diagnostics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Code Diagnostics</h1>
+    <p class="tag">Paste code. Get line-by-line bugs and fixes from rules and a free AI model.</p>
+  </div>
+  <div class="account">
+    <p class="engine" id="engine">Checking AI engine…</p>
+    <button class="ghost" id="historyBtn" type="button">History</button>
+    <button class="ghost" id="logoutBtn" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="work">
+    <div class="bar">
+      <label>Language
+        <select id="language">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="typescript">TypeScript</option>
+          <option value="java">Java</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="go">Go</option>
+          <option value="php">PHP</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="useAi" checked> Include AI review</label>
+      <span class="spacer"></span>
+      <input id="fileInput" type="file" hidden accept=".py,.js,.jsx,.ts,.tsx,.java,.c,.h,.cpp,.cc,.hpp,.go,.php,.html,.css,.json,.txt,.md,.sql,.yaml,.yml,.xml">
+      <button class="ghost" id="upload" type="button">Upload file</button>
+      <button class="ghost" id="example" type="button">Load example</button>
+      <button class="ghost" id="edit" type="button" hidden>Edit code</button>
+      <button class="primary" id="analyze" type="button">Analyze code</button>
+    </div>
+
+    <div class="editor" id="editorWrap">
+      <div class="gutter" id="gutter" aria-hidden="true">1</div>
+      <textarea id="code" spellcheck="false" wrap="off" placeholder="Paste your code here"></textarea>
+    </div>
+    <div class="review" id="review" hidden></div>
+  </section>
+
+  <aside class="side" aria-live="polite">
+    <div class="empty" id="empty">
+      <h2>No review yet</h2>
+      <p>Paste code on the left and select Analyze code. Findings appear under the line they belong to.</p>
+    </div>
+    <div id="summary" hidden>
+      <div class="score" id="scoreBox" hidden><span id="score">0</span><small>quality score</small></div>
+      <ul class="counts" id="counts"></ul>
+      <p class="notice" id="notice" hidden></p>
+      <h2>Overall</h2>
+      <p id="overall"></p>
+    </div>
+  </aside>
+</main>
+<div class="modal-backdrop" id="historyBackdrop" hidden>
+  <section class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <button class="modal-close" id="historyClose" type="button" aria-label="Close">&times;</button>
+    <h2 id="historyTitle">Analysis history</h2>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
