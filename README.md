@@ -28,11 +28,7 @@ Open http://localhost:5000
 - Upload access is limited to files explicitly selected by the user.
 - Passwords are stored as salted hashes; never commit `.env` or `data/`.
 
-## Choose a free AI model
-
-**Option A: Ollama (default, fully local, no key)**
-1. Install Ollama from https://ollama.com
-2. `ollama pull qwen2.5-coder:3b` (use `qwen2.5-coder:1.5b` if your RAM is low, `qwen2.5-coder:7b` for better quality)
+## AI model
 
 **Option B: Groq (free tier, needs a free API key)**
 In `.env` set `AI_PROVIDER=groq` and `GROQ_API_KEY=...` (key from https://console.groq.com).
